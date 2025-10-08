@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>โรงเรียนบ้านหอยใหญ่</title>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ---------- GENERAL ---------- */
+body{
+    font-family:'Kanit',sans-serif;
+    margin:0;
+    scroll-behavior:smooth;
+    color:#333;
+    background: #f8faff;
+}
+
+/* ---------- HEADER ---------- */
+header{
+    background: linear-gradient(135deg,#004080,#0066cc);
+    color:white;
+    padding:100px 20px;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+}
+header h1{
+    margin-bottom:10px;
+    font-size:3em;
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.4);
+    position: relative;
+    z-index: 2;
+}
+header p{
+    font-size:1.3em;
+    position: relative;
+    z-index: 2;
+}
+
+/* ---------- NAVBAR ---------- */
+nav{
+    background:#0059b3;
+    padding:15px 10px;
+    text-align:center;
+    position:sticky;
+    top:0;
+    z-index:100;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+nav a{
+    color:white;
+    margin:0 15px;
+    text-decoration:none;
+    font-weight:600;
+    position:relative;
+    transition:0.3s;
+}
+nav a::after{
+    content:'';
+    display:block;
+    height:2px;
+    background:#ffcc00;
+    width:0;
+    transition:0.3s;
+    position:absolute;
+    bottom:-5px;
+    left:0;
+}
+nav a:hover{
+    color:#ffcc00;
+}
+nav a:hover::after{
+    width:100%;
+}
+
+/* ---------- SECTION ---------- */
+section{
+    padding:100px 20px;
+    text-align:center;
+    opacity:0;
+    transform: translateY(50px);
+    transition:1s ease-out;
+    border-radius:15px;
+    position:relative;
+    margin: 20px auto;
+    max-width: 1000px;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+}
+section.visible{
+    opacity:1;
+    transform:translateY(0);
+}
+section:nth-child(even){background:#f0f8ff;}
+
+/* ---------- POPUP SECTION ---------- */
+.popup{
+    position:absolute;
+    top:10px;
+    left:50%;
+    transform:translateX(-50%) scale(0);
+    background: #ffcc00;
+    color:#004080;
+    padding:10px 20px;
+    border-radius:10px;
+    font-weight:bold;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.3);
+    pointer-events:none;
+    opacity:0;
+    transition:0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+    z-index:10;
+}
+.popup.show{
+    transform:translateX(-50%) scale(1);
+    opacity:1;
+}
+
+/* ---------- POPUP NEWS ---------- */
+.popup-news{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    background:#ffcc00;
+    color:#004080;
+    padding:15px 20px;
+    border-radius:10px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.3);
+    font-weight:bold;
+    z-index:999;
+    transform: translateY(100px);
+    opacity:0;
+    transition:0.5s ease-out;
+}
+.popup-news.show{
+    transform: translateY(0);
+    opacity:1;
+}
+.popup-news a{
+    color:#004080;
+    text-decoration:underline;
+}
+.popup-news #close-news {
+    cursor: pointer;
+    font-weight: bold;
+    margin-left: 10px;
+    color: #cc0000;
+}
+
+/* ---------- HEADINGS ---------- */
+h2{
+    color:#004080;
+    margin-bottom:20px;
+    font-size:2.2em;
+    position:relative;
+}
+h2::after{
+    content:'';
+    display:block;
+    width:60px;
+    height:4px;
+    background:#0066cc;
+    margin:10px auto 0;
+    border-radius:2px;
+}
+
+/* ---------- BUTTON ---------- */
+.button{
+    display:inline-block;
+    padding:15px 30px;
+    margin:10px;
+    background:#0066cc;
+    color:white;
+    text-decoration:none;
+    border-radius:12px;
+    font-weight:bold;
+    font-size:1em;
+    transition:0.3s ease-in-out;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+}
+.button:hover{
+    background:#004080;
+    transform: scale(1.05);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.3);
+}
+
+/* ---------- FOOTER ---------- */
+footer{
+    background:#004080;
+    color:white;
+    text-align:center;
+    padding:25px;
+    font-size:0.9em;
+    letter-spacing:1px;
+    margin-top: 50px;
+}
+
+/* ---------- MEDIA QUERY ---------- */
+@media(max-width:768px){
+    nav a{display:block;margin:10px 0;}
+    header h1{font-size:2.5em;}
+    section{padding:80px 15px;}
+}
+</style>
+</head>
+<body>
+
+<header id="header">
+    <h1>โรงเรียนบ้านหอยใหญ่</h1>
+    <p>เว็บไซต์ทางการของโรงเรียน</p>
+</header>
+
+<nav>
+<a href="#history">ประวัติ</a>
+<a href="#grades">ดูเกรด</a>
+<a href="#council">สภานักเรียน</a>
+<a href="#management">คณะผู้บริหาร</a>
+<a href="#board">กรรมการ</a>
+<a href="#philosophy">ปรัชญา</a>
+<a href="#motto">คำขวัญ</a>
+<a href="#identity">อัตลักษณ์</a>
+<a href="#uniqueness">เอกลักษณ์</a>
+<a href="#school-march">เพลงมาร์ช</a>
+<a href="#news">ประชาสัมพันธ์</a>
+</nav>
+
+<section id="history">
+<h2>ประวัติโรงเรียน</h2>
+<a class="button" href="https://sites.google.com/view/prawat1111/%E0%B8%AB%E0%B8%99%E0%B8%B2%E0%B9%81%E0%B8%A3%E0%B8%81" target="_blank">อ่านประวัติ</a>
+<div class="popup">ประวัติโรงเรียน</div>
+</section>
+
+<section id="grades">
+<h2>ดูเกรด</h2>
+<a class="button" href="https://chaiyawatritthidet1-prog.github.io/schoo_geade0/" target="_blank">เข้าสู่ระบบเกรด</a>
+<div class="popup">ดูเกรด</div>
+</section>
+
+<section id="council">
+<h2>ประวัติสภานักเรียน</h2>
+<a class="button" href="https://sites.google.com/view/sraopha1111/%E0%B8%AB%E0%B8%99%E0%B8%B2%E0%B9%81%E0%B8%A3%E0%B8%81" target="_blank">อ่านสภา</a>
+<div class="popup">ประวัติสภานักเรียน</div>
+</section>
+
+<section id="management">
+<h2>คณะผู้บริหาร</h2>
+<a class="button" href="https://sites.google.com/view/phuamnuankamm1/%E0%B8%AB%E0%B8%99%E0%B8%B2%E0%B9%81%E0%B8%A3%E0%B8%81" target="_blank">ดูผู้บริหาร</a>
+<div class="popup">คณะผู้บริหาร</div>
+</section>
+
+<section id="board">
+<h2>คณะกรรมการสถานศึกษา</h2>
+<a class="button" href="https://sites.google.com/view/satansuksaa1/%E0%B8%H%E0%B8%99%E0%B8%B2%E0%B9%81%E0%B8%A3%E0%B8%81" target="_blank">อ่านกรรมการ</a>
+<div class="popup">คณะกรรมการสถานศึกษา</div>
+</section>
+
+<section id="philosophy">
+<h2>ปรัชญา (Philosophy)</h2>
+<p><strong>สุวิชาโน ภวํ โหติ</strong><br>
+(คำอ่าน: สุ-วิ-ชา-โน พะ-วัง โห-ติ)<br>
+<em>คำแปล: ผู้รู้ดี เป็นผู้เจริญ</em></p>
+<div class="popup">ปรัชญา</div>
+</section>
+
+<section id="motto">
+<h2>คำขวัญ (Motto)</h2>
+<p>ปัญญาเด่น เน้นคุณธรรม สืบสานวัฒนธรรมไทย</p>
+<div class="popup">คำขวัญ</div>
+</section>
+
+<section id="identity">
+<h2>อัตลักษณ์ (Identity)</h2>
+<p>สถานศึกษาเชิงวัฒนธรรม สร้างสรรค์ปัญญา พัฒนาชุมชน</p>
+<p><em>ตัวตนของเรา คือ โรงเรียนที่ใช้รากฐานวัฒนธรรมในการสร้างความรู้ และพัฒนาคนให้กลับไปช่วยเหลือชุมชน</em></p>
+<div class="popup">อัตลักษณ์</div>
+</section>
+
+<section id="uniqueness">
+<h2>เอกลักษณ์ (Uniqueness)</h2>
+<p>แหล่งเรียนรู้ประวัติศาสตร์และวัฒนธรรมท้องถิ่น</p>
+<p><em>ความโดดเด่นของเรา คือ การเป็นศูนย์กลางการเรียนรู้เรื่องราวและมรดกทางวัฒนธรรมในพื้นที่</em></p>
+<div class="popup">เอกลักษณ์</div>
+</section>
+
+<section id="school-march">
+<h2>เพลงมาร์ชโรงเรียน</h2>
+<p><strong>(ทำนอง: สนุกสนาน, ปลุกใจ)</strong></p>
+
+<p><strong>ท่อนที่ 1</strong><br>
+แหล่งเรียนรู้ของเรางามเด่นนามระบือไกล<br>
+บ้านหอยใหญ่ ยิ่งใหญ่ ตั้งตระหง่านกลางพนา<br>
+ร่มเงาพฤกษา ให้เราพักพิงศึกษา<br>
+มีองค์เจดีย์ล้ำค่า เป็นมิ่งขวัญให้ภูมิใจ</p>
+
+<p><strong>ท่อนที่ 2</strong><br>
+ทอง-น้ำเงิน โบกสะบัดพัดพลิ้วปลิวไสว<br>
+คือเลือดและจิตใจ ของเราชาว บ้านหอยใหญ่<br>
+มุ่งเรียนรู้ เพียรศึกษา พากเพียรไป<br>
+สร้างเกียรติยศเกรียงไกร ให้โรงเรียนเราก้าวเดิน</p>
+
+<p><strong>ท่อนสร้อย - Chorus</strong><br>
+"ปัญญาเด่น เน้นคุณธรรม สืบสานวัฒนธรรมไทย"<br>
+คือคำมั่นสัญญา ที่เรายึดมั่นในใจ<br>
+จะเป็นคนดี มีวินัย ไม่ว่าอยู่ที่แห่งไหน<br>
+รักชาติ ศาสน์ กษัตริย์ไว้ เทิดทูนไว้เหนือชีวา</p>
+
+<p><strong>ท่อนที่ 3</strong><br>
+เมื่อเติบใหญ่ จะขอรับใช้แผ่นดิน<br>
+ไม่ลืมสถานศึกษา ที่ให้เรามีวันนี้<br>
+นาม บ้านหอยใหญ่ จะสถิตในใจทุกชีวี<br>
+สร้างแต่ความดี เพื่อศักดิ์ศรีของเรา...เอย</p>
+
+<audio controls preload="auto" style="margin-top: 20px;">
+  <source src="http://googleusercontent.com/file_content/20" type="audio/mpeg">
+  เบราว์เซอร์ของคุณไม่รองรับการเล่นเพลง
+</audio>
+<div class="popup">เพลงมาร์ชโรงเรียน</div>
+</section>
+
+<section id="news" style="background:#e6f3ff;">
+    <h2>ประชาสัมพันธ์</h2>
+    <p>ติดตามข่าวสารและกิจกรรมล่าสุดของโรงเรียนได้ที่นี่</p>
+    <a class="button" href="https://sites.google.com/view/prachasampann11/%E0%B8%AB%E0%B8%99%E0%B8%B2%E0%B9%81%E0%B8%A3%E0%B8%81" target="_blank">อ่านประชาสัมพันธ์ทั้งหมด</a>
+</section>
+
+
+<div id="popup-news" class="popup-news">
+    <p>ประชาสัมพันธ์ล่าสุด: <a href="https://sites.google.com/view/prachasampann11/%E0%B8%AB%E0%B8%99%E0%B8%B2%E0%B9%81%E0%B8%A3%E0%B8%81" target="_blank">คลิกดูรายละเอียด</a></p>
+    <span id="close-news" style="cursor:pointer;font-weight:bold;margin-left:10px;">✖</span>
+</div>
+
+<footer>
+&copy; 2025 โรงเรียนบ้านหอยใหญ่
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Scroll animation & section popups
+    const sections = document.querySelectorAll('section');
+    const header = document.getElementById('header');
+    
+    // Function to check sections visibility and trigger animations
+    function checkSections(){
+        const triggerBottom = window.innerHeight * 0.85;
+        sections.forEach(section => {
+            const sectionTop = section.getBoundingClientRect().top;
+            const popup = section.querySelector('.popup');
+
+            if(sectionTop < triggerBottom){
+                section.classList.add('visible'); // ใช้ class 'visible' เพื่อควบคุม transition
+                if(popup){
+                    // แสดง popup เมื่อ section นั้นๆ เริ่มมองเห็น
+                    popup.classList.add('show');
+                    // ซ่อน popup หลังจาก 3 วินาที
+                    setTimeout(() => popup.classList.remove('show'), 3000); 
+                }
+            } else {
+                // ถ้า section เลื่อนพ้นจอไปแล้ว ให้ซ่อน popup
+                if(popup) {
+                    popup.classList.remove('show');
+                }
+            }
+        });
+    }
+
+    // Parallax header effect
+    function updateHeaderParallax() {
+        const scrollValue = window.scrollY;
+        header.style.transform = `translateY(${scrollValue * 0.4}px)`; 
+        header.style.opacity = 1 - (scrollValue / 500); 
+    }
+
+    // Event listeners
+    window.addEventListener('scroll', () => {
+        checkSections();
+        updateHeaderParallax();
+    });
+    
+    // Initial calls on page load
+    checkSections(); // ตรวจสอบ section ตั้งแต่แรกโหลด
+    updateHeaderParallax(); // อัปเดต parallax header ตั้งแต่แรกโหลด
+
+    // Popup News functionality
+    const popupNews = document.getElementById('popup-news');
+    const closeNewsButton = document.getElementById('close-news');
+
+    // แสดง Popup News หลังจากโหลดหน้าเว็บ 2 วินาที
+    setTimeout(() => {
+        popupNews.classList.add('show');
+    }, 2000);
+
+    // ปิด Popup News เมื่อคลิกปุ่มกากบาท
+    closeNewsButton.addEventListener('click', () => {
+        popupNews.classList.remove('show');
+    });
+
+});
+</script>
+
+</body>
+</html>
